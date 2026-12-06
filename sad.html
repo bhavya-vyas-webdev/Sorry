@@ -32,12 +32,69 @@
         background-color: black;
         color: white;
       }
+
+      /* Smooth movement for the dodging link wrapper */
+      #no-link {
+        display: inline-block;
+        transition: left 0.2s ease, top 0.2s ease;
+      }
     </style>
+    <script>
+      const button = document.getElementById('yes-btn')
+
+      button.addEventListener('click', () => {
+        confetti({
+          particleCount: 100,
+          spread: 75,
+          origin: { y: 0.6 }
+        });
+      });
+
+    </script>
   </head>
+
   <body>
-    <h1>You should reconsider your decision!</h1>
-    <img style="width: 200px; height: auto;" src="cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTEwL3JtNTg2LWZyb3duaW5nZmFjZS0wMV8xLWw5ZDNjMXYwLnBuZw-removebg-preview.png" alt="Sad Face" />
+    <h1>I'll give you one last chance!</h1>
+    <img
+      style="width: 200px; height: auto;"
+      src="cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTEwL3JtNTg2LWZyb3duaW5nZmFjZS0wMV8xLWw5ZDNjMXYwLnBuZw-removebg-preview.png"
+      alt="Sad Face"
+    />
     <br />
-    <a href="index.html"><button>Ok!</button></a>
+    <a href="yay.html" id="yes-btn"><button>YES</button></a>
+    <a id="no-link" href="sad.html"><button tabindex="-1">NO</button></a>
+
+    <script>
+      const noLink = document.getElementById('no-link');
+
+      function dodgeCursor(event) {
+        // Prevent mobile tap or click from reloading sad.html
+        event.preventDefault();
+
+        // Switch to fixed positioning on the first dodge so initial centering stays intact
+        noLink.style.position = 'fixed';
+        noLink.style.zIndex = '9999';
+
+        // Keep a 20px safe buffer from screen edges
+        const padding = 20;
+        const maxX = window.innerWidth - noLink.offsetWidth - padding;
+        const maxY = window.innerHeight - noLink.offsetHeight - padding;
+
+        const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+        const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+
+        noLink.style.left = `${randomX}px`;
+        noLink.style.top = `${randomY}px`;
+      }
+
+      // Desktop hover
+      noLink.addEventListener('mouseover', dodgeCursor);
+
+      // Mobile tap
+      noLink.addEventListener('touchstart', dodgeCursor, { passive: false });
+
+      // Backup block against fast clicks
+      noLink.addEventListener('click', dodgeCursor);
+    </script>
   </body>
 </html>
